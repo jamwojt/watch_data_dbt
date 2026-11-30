@@ -1,10 +1,3 @@
-WITH sleep_times AS (
-    SELECT
-        id,
-        datetime AS current_end,
-        LAG(datetime, 1) OVER (ORDER BY datetime) AS last_end
-    FROM {{ ref('watch_data', 'stg_sleep_stats') }}
-)
 SELECT
     t.id AS sleep_id,
     s.datetime,
@@ -57,6 +50,6 @@ SELECT
 FROM
     {{ ref('watch_data', 'stg_sleep_stage') }} s
 LEFT JOIN
-    sleep_times t
+    {{ ref('watch_data', 'dim_sleep_times') }} t
 ON
-    s.datetime > COALESCE(t.last_end, TIMESTAMP '1900-01-01 00:00:00 UTC') AND s.datetime <= t.current_end
+    s.datetime > t.last_end AND s.datetime <= t.current_end

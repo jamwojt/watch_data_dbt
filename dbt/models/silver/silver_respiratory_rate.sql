@@ -1,10 +1,3 @@
-WITH sleep_times AS (
-    SELECT
-        id,
-        datetime AS current_end,
-        LAG(datetime, 1) OVER (ORDER BY datetime) AS last_end
-    FROM {{ ref('watch_data', 'stg_sleep_stats') }}
-)
 SELECT
     r.datetime,
     r.device_id,
@@ -17,7 +10,7 @@ SELECT
 FROM 
     {{ ref('watch_data', 'stg_respiratory_rate') }} r
 LEFT JOIN
-    sleep_times t
+    {{ ref('watch_data', 'dim_sleep_times') }} t
 ON
-    r.datetime > COALESCE(t.last_end, (SELECT datetime FROM {{ ref('watch_data', 'stg_sleep_stage') }} ORDER BY datetime LIMIT 1))
+    r.datetime > t.last_end
     AND r.datetime <= t.current_end
