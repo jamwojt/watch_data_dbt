@@ -5,7 +5,10 @@ WITH tmp AS(
         LEAD(datetime, 1) OVER (PARTITION BY sleep_id ORDER BY datetime) AS end_datetime,
         beginning_stage AS stage,
         substage,
-        stage_duration_seconds
+        stage_duration_seconds,
+        _source_file,
+        _bronze_at,
+        _silver_at
     FROM
         {{ ref('watch_data', 'silver_sleep_stage') }}
 )
@@ -15,7 +18,11 @@ SELECT
     end_datetime,
     stage,
     substage,
-    stage_duration_seconds
+    stage_duration_seconds,
+    _source_file,
+    _bronze_at,
+    _silver_at,
+    current_timestamp(6) AS _gold_at
 FROM
     tmp
 WHERE

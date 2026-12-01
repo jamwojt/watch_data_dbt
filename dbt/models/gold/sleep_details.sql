@@ -2,7 +2,10 @@ WITH tmp_hrv_value AS (
     SELECT
         sleep_id,
         date_trunc('minute', datetime) AS datetime,
-        value
+        value,
+        _source_file,
+        _bronze_at,
+        _silver_at
     FROM
         {{ ref('watch_data', 'silver_hrv_value') }}
 )
@@ -14,7 +17,23 @@ SELECT
     rr.respiratory_rate,
     spo.spo2,
     st.stress,
-    st.stress_category
+    st.stress_category,
+    be._source_file AS _body_energy_source_file,
+    be._bronze_at AS _body_energy_bronze_at,
+    be._silver_at AS _body_energy_silver_at,
+    hrv._source_file AS _hrv_source_file,
+    hrv._bronze_at AS _hrv_bronze_at,
+    hrv._silver_at AS _hrv_silver_at,
+    rr._source_file AS _respiratory_source_file,
+    rr._bronze_at AS _respiratory_bronze_at,
+    rr._silver_at AS _respiratory_silver_at,
+    spo._source_file AS _spo_source_file,
+    spo._bronze_at AS _spo_bronze_at,
+    spo._silver_at AS _spo_silver_at,
+    st._source_file AS _stress_source_file,
+    st._bronze_at AS _stress_bronze_at,
+    st._silver_at AS _stress_silver_at,
+    current_timestamp(6) AS _gold_at
 FROM
     {{ ref('watch_data', 'silver_body_energy') }} be
 LEFT JOIN
