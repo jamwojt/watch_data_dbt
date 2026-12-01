@@ -2,11 +2,7 @@ SELECT
     stg.sleep_id,
     MIN(stg.datetime) AS start_datetime,
     MAX(stg.datetime) AS end_datetime,
-    format(
-        '%02d:%02d',
-        date_diff('hour', MIN(stg.datetime), MAX(stg.datetime)),
-        mod(date_diff('minute', MIN(stg.datetime), MAX(stg.datetime)), 60)
-    ) AS sleep_time,
+    date_DIFF('second', MIN(stg.datetime), MAX(stg.datetime)) AS sleep_time_seconds,
     sts.sleep_score,
     sts.restless_moments
 FROM
