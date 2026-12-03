@@ -5,7 +5,9 @@ WITH tmp_activity AS (
         _source_file,
         CAST(_ingested_at AS TIMESTAMP(6) WITH TIME ZONE) AS _ingested_at
     FROM {{ source('bronze', 'base_activity_summary') }}
-    WHERE activity_kind=32
+    WHERE 
+        activity_kind=32
+        AND _active = true
 )
 SELECT
     id,

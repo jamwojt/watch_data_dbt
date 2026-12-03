@@ -7,4 +7,7 @@ SELECT
     CAST(metric_extra AS INTEGER) AS metric_extra,
     _source_file,
     CAST(_ingested_at AS TIMESTAMP(6) WITH TIME ZONE) AS _ingested_at
-FROM {{ source('bronze', 'generic_metric') }}
+FROM 
+    {{ source('bronze', 'generic_metric') }}
+WHERE
+    _active = true

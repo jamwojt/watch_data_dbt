@@ -5,6 +5,23 @@ SELECT
     date_diff('second', MIN(stg.datetime), MAX(stg.datetime)) AS sleep_time_seconds,
     sts.sleep_score,
     sts.restless_moments,
+    MIN(det.body_energy) AS start_body_energy,
+    MAX(det.body_energy) AS end_body_energy,
+    MIN(det.hrv_value) AS min_hrv,
+    MAX(det.hrv_value) AS max_hrv,
+    AVG(det.hrv_value) AS mean_hrv,
+    MIN(det.respiratory_rate) AS min_respiratory_rate,
+    MAX(det.respiratory_rate) AS max_respiratory_rate,
+    AVG(det.respiratory_rate) AS mean_respiratory_rate,
+    MIN(det.spo2) AS min_spo2,
+    MAX(det.spo2) AS max_spo2,
+    AVG(det.spo2) AS mean_spo2,
+    MIN(det.stress) AS min_stress,
+    MAX(det.stress) AS max_stress,
+    AVG(det.stress) AS mean_stress,
+    MIN(det.heart_rate) AS min_heart_rate,
+    MAX(det.heart_rate) AS max_heart_rate,
+    AVG(det.heart_rate) AS mean_heart_rate,
     sts._sleep_stats_source_file AS _stats_source_file,
     sts._sleep_stats_bronze_at AS _stats_bronze_at,
     sts._restless_moments_source_file AS _stats_restless_source_file,
@@ -20,10 +37,14 @@ LEFT JOIN
     {{ ref('watch_data', 'silver_sleep_stats') }} sts
 ON
     stg.sleep_id = sts.id
+LEFT JOIN
+    {{ ref('watch_data', 'sleep_details') }} det
+ON
+    stg.sleep_id = det.sleep_id
 WHERE
-    sleep_id IS NOT NULL
+    stg.sleep_id IS NOT NULL
 GROUP BY
-    sleep_id,
+    stg.sleep_id,
     sleep_score,
     restless_moments, 
     sts.sleep_score,

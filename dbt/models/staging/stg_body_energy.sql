@@ -5,4 +5,7 @@ SELECT
     CAST(energy AS INTEGER) AS energy,
     _source_file,
     CAST(_ingested_at AS TIMESTAMP(6) WITH TIME ZONE) AS _ingested_at
-FROM {{ source('bronze', 'body_energy') }}
+FROM 
+    {{ source('bronze', 'body_energy') }}
+WHERE
+    _active = true

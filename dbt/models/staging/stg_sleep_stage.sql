@@ -6,4 +6,7 @@ select
     CAST(LEAD(stage, 1) OVER (ORDER BY timestamp) AS integer) AS next_stage,
     _source_file,
     CAST(_ingested_at AS TIMESTAMP(6) WITH TIME ZONE) AS _ingested_at
-from {{ source('bronze', 'sleep_stage') }}
+from 
+    {{ source('bronze', 'sleep_stage') }}
+WHERE
+    _active = true

@@ -6,4 +6,7 @@ SELECT
     CAST(type_num AS INTEGER) AS type_num,
     _source_file,
     CAST(_ingested_at AS TIMESTAMP(6) WITH TIME ZONE) AS _ingested_at
-FROM {{ source('bronze', 'spo2') }}
+FROM
+    {{ source('bronze', 'spo2') }}
+WHERE
+    _active = true

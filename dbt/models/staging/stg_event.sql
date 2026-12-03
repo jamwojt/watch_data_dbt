@@ -7,4 +7,7 @@ select
     CAST(data AS integer) AS data,
     _source_file,
     CAST(_ingested_at AS TIMESTAMP(6) WITH TIME ZONE) AS _ingested_at
-from {{ source('bronze', 'event') }}
+from
+    {{ source('bronze', 'event') }}
+WHERE
+    _active = true

@@ -10,4 +10,7 @@ select
     CAST(baseline_balanced_upper AS INTEGER) AS baseline_balanced_upper,
     _source_file,
     CAST(at_timezone(_ingested_at, 'Europe/Warsaw') AS TIMESTAMP(6) WITH TIME ZONE) AS _ingested_at
-from {{ source('bronze', 'hrv_summary') }}
+from 
+    {{ source('bronze', 'hrv_summary') }}
+WHERE
+    _active = true

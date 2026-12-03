@@ -5,4 +5,7 @@ SELECT
     CAST(user_id AS INTEGER) AS user_id,
     _source_file,
     CAST(_ingested_at AS TIMESTAMP(6) WITH TIME ZONE) AS _ingested_at
-FROM {{ source('bronze', 'nap') }}
+FROM 
+    {{ source('bronze', 'nap') }}
+WHERE
+    _active = true

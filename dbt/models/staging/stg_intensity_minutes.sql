@@ -6,4 +6,7 @@ SELECT
     CAST(vigorous AS INTEGER) AS vigorous,
     _source_file,
     CAST(_ingested_at AS TIMESTAMP(6) WITH TIME ZONE) AS _ingested_at
-FROM {{ source('bronze', 'intensity_minutes') }}
+FROM 
+    {{ source('bronze', 'intensity_minutes') }}
+WHERE
+    _active = true

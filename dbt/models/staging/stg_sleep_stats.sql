@@ -6,4 +6,7 @@ SELECT
     CAST(sleep_score AS INTEGER) AS sleep_score,
     _source_file,
     CAST(_ingested_at AS TIMESTAMP(6) WITH TIME ZONE) AS _ingested_at
-FROM {{ source('bronze', 'sleep_stats') }}
+FROM
+    {{ source('bronze', 'sleep_stats') }}
+WHERE
+    _active = true

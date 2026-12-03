@@ -5,4 +5,7 @@ select
     cast(value as integer) as value,
     _source_file,
     CAST(_ingested_at AS TIMESTAMP(6) WITH TIME ZONE) AS _ingested_at
-from {{ source('bronze', 'hrv_value') }}
+from 
+    {{ source('bronze', 'hrv_value') }}
+WHERE
+    _active = true

@@ -5,4 +5,7 @@ SELECT
     CAST(battery_index AS INTEGER) AS battery_index,
     _source_file,
     CAST(_ingested_at AS TIMESTAMP(6) WITH TIME ZONE) AS _ingested_at
-FROM {{ source('bronze', 'battery_level') }}
+FROM 
+    {{ source('bronze', 'battery_level') }}
+WHERE
+    _active = true

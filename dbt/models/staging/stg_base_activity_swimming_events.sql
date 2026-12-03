@@ -1,14 +1,14 @@
 WITH tmp AS (
-SELECT
-    a.id,
-    b.interval,
-    json_extract(json_parse(b.value), '$.columns') AS value,
-    a._source_file,
-    a._ingested_at
-FROM
-    {{ ref('stg_base_activity_swimming') }} a
-CROSS JOIN
-    UNNEST(a.intervals) WITH ORDINALITY AS b(key, value, interval)
+    SELECT
+        a.id,
+        b.interval,
+        json_extract(json_parse(b.value), '$.columns') AS value,
+        a._source_file,
+        a._ingested_at
+    FROM
+        {{ ref('stg_base_activity_swimming') }} a
+    CROSS JOIN
+        UNNEST(a.intervals) WITH ORDINALITY AS b(key, value, interval)
 )
 SELECT
     id AS activity_id,

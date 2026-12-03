@@ -5,4 +5,7 @@ SELECT
     CAST(heart_rate AS INTEGER) AS heart_rate,
     _source_file,
     CAST(_ingested_at AS TIMESTAMP(6) WITH TIME ZONE) AS _ingested_at
-FROM {{ source('bronze', 'heart_rate_resting') }}
+FROM 
+    {{ source('bronze', 'heart_rate_resting') }}
+WHERE
+    _active = true

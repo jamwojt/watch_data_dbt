@@ -14,4 +14,7 @@ SELECT
     raw_summary_data,
     _source_file,
     CAST(_ingested_at AS TIMESTAMP(6) WITH TIME ZONE) AS _ingested_at
-FROM {{ source('bronze', 'base_activity_summary') }}
+FROM 
+    {{ source('bronze', 'base_activity_summary') }}
+WHERE
+    _active = true
